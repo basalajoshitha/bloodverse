@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BloodVerse Reward Quiz</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#111827;
+padding:20px;
+text-align:center;
+}
+
+h1{
+color:#ff4d6d;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+padding:20px;
+}
+
+.buttons button{
+padding:12px 20px;
+border:none;
+border-radius:8px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+.section{
+display:none;
+padding:30px;
+text-align:center;
+}
+
+.active{
+display:block;
+}
+
+.simulation{
+width:90%;
+max-width:900px;
+height:300px;
+margin:auto;
+background:linear-gradient(to right,#5e0000,#d10000,#5e0000);
+border-radius:180px;
+position:relative;
+overflow:hidden;
+}
+
+.cell{
+position:absolute;
+left:-100px;
+}
+
+.rbc{
+width:45px;
+height:45px;
+background:red;
+border-radius:50%;
+animation:flow 10s linear infinite;
+}
+
+.wbc{
+width:55px;
+height:55px;
+background:white;
+border-radius:50%;
+animation:flow 8s linear infinite;
+}
+
+.platelet{
+width:20px;
+height:20px;
+background:gold;
+clip-path: polygon(50% 0%,60% 35%,100% 50%,60% 65%,50% 100%,40% 65%,0% 50%,40% 35%);
+animation:flow 7s linear infinite;
+}
+
+.germ{
+width:40px;
+height:40px;
+background:limegreen;
+border-radius:50%;
+position:absolute;
+top:45%;
+right:80px;
+}
+
+@keyframes flow{
+from{left:-100px;}
+to{left:110%;}
+}
+
+.quiz{
+margin:40px auto;
+background:#111827;
+padding:25px;
+border-radius:15px;
+max-width:900px;
+}
+
+.question{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+text-align:left;
+}
+
+.question h3{
+color:#ff4d6d;
+}
+
+.submit,
+.restart{
+margin-top:20px;
+padding:12px 25px;
+background:#22c55e;
+border:none;
+border-radius:8px;
+color:white;
+cursor:pointer;
+font-size:16px;
+}
+
+.restart{
+background:#ff4d6d;
+margin-left:10px;
+}
+
+#score{
+margin-top:20px;
+font-size:28px;
+color:#22c55e;
+text-align:center;
+}
+
+.reward{
+margin-top:20px;
+font-size:26px;
+text-align:center;
+color:gold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>BloodVerse - Functions of Blood</h1>
+</header>
+
+<div class="buttons">
+<button onclick="showSection('oxygen')">Oxygen</button>
+<button onclick="showSection('protection')">Protection</button>
+<button onclick="showSection('clotting')">Clotting</button>
+<button onclick="showSection('temperature')">Temperature</button>
+</div>
+
+<!-- Oxygen -->
+<div id="oxygen" class="section active">
+
+<h2>🩸 Oxygen Transport</h2>
+
+<p>Red blood cells carry oxygen to body parts.</p>
+
+<div class="simulation">
+<div class="cell rbc" style="top:35%;animation-delay:0s;"></div>
+<div class="cell rbc" style="top:50%;animation-delay:2s;"></div>
+<div class="cell rbc" style="top:65%;animation-delay:4s;"></div>
+</div>
+
+</div>
+
+<!-- Protection -->
+<div id="protection" class="section">
+
+<h2>⚪ Protection from Germs</h2>
+
+<p>White blood cells fight harmful germs.</p>
+
+<div class="simulation">
+<div class="germ"></div>
+<div class="cell wbc" style="top:45%;animation-delay:0s;"></div>
+</div>
+
+</div>
+
+<!-- Clotting -->
+<div id="clotting" class="section">
+
+<h2>🩹 Blood Clotting</h2>
+
+<p>Platelets help stop bleeding.</p>
+
+<div class="simulation">
+<div class="cell platelet" style="top:30%;animation-delay:0s;"></div>
+<div class="cell platelet" style="top:50%;animation-delay:2s;"></div>
+<div class="cell platelet" style="top:70%;animation-delay:4s;"></div>
+</div>
+
+</div>
+
+<!-- Temperature -->
+<div id="temperature" class="section">
+
+<h2>🌡️ Temperature Control</h2>
+
+<p>Blood maintains body temperature.</p>
+
+<div class="simulation"
+style="background:linear-gradient(to right,orange,red,yellow);">
+
+<div class="cell rbc" style="top:35%;animation-delay:0s;"></div>
+<div class="cell rbc" style="top:50%;animation-delay:2s;"></div>
+<div class="cell rbc" style="top:65%;animation-delay:4s;"></div>
+
+</div>
+
+</div>
+
+<!-- Quiz -->
+
+<div class="quiz">
+
+<h2 style="text-align:center;color:#ff4d6d;">
+Blood Quiz
+</h2>
+
+<div class="question">
+<h3>1. Which blood cells carry oxygen?</h3>
+<label><input type="radio" name="q1" value="1"> Red Blood Cells</label><br>
+<label><input type="radio" name="q1" value="0"> Platelets</label><br>
+<label><input type="radio" name="q1" value="0"> White Blood Cells</label>
+</div>
+
+<div class="question">
+<h3>2. Which cells fight infections?</h3>
+<label><input type="radio" name="q2" value="1"> WBC</label><br>
+<label><input type="radio" name="q2" value="0"> RBC</label><br>
+<label><input type="radio" name="q2" value="0"> Plasma</label>
+</div>
+
+<div class="question">
+<h3>3. What helps blood clot?</h3>
+<label><input type="radio" name="q3" value="1"> Platelets</label><br>
+<label><input type="radio" name="q3" value="0"> RBC</label><br>
+<label><input type="radio" name="q3" value="0"> Plasma</label>
+</div>
+
+<div class="question">
+<h3>4. Blood controls?</h3>
+<label><input type="radio" name="q4" value="1"> Body Temperature</label><br>
+<label><input type="radio" name="q4" value="0"> Hair Color</label><br>
+<label><input type="radio" name="q4" value="0"> Nail Size</label>
+</div>
+
+<div class="question">
+<h3>5. Blood is what type of tissue?</h3>
+<label><input type="radio" name="q5" value="1"> Connective Tissue</label><br>
+<label><input type="radio" name="q5" value="0"> Muscle Tissue</label><br>
+<label><input type="radio" name="q5" value="0"> Bone Tissue</label>
+</div>
+
+<button class="submit" onclick="calculateScore()">
+Submit Quiz
+</button>
+
+<button class="restart" onclick="restartQuiz()">
+Restart Quiz
+</button>
+
+<div id="score"></div>
+<div class="reward" id="reward"></div>
+
+</div>
+
+<script>
+
+function showSection(id){
+
+let sections =
+document.querySelectorAll(".section");
+
+sections.forEach(section=>{
+section.classList.remove("active");
+});
+
+document.getElementById(id)
+.classList.add("active");
+
+}
+
+function calculateScore(){
+
+let score = 0;
+
+for(let i=1;i<=5;i++){
+
+let selected =
+document.querySelector(
+'input[name="q'+i+'"]:checked'
+);
+
+if(selected){
+
+score += Number(selected.value);
+
+}
+
+}
+
+document.getElementById("score")
+.innerHTML =
+"✅ Your Score: " + score + " / 5";
+
+let rewardText = "";
+
+if(score == 5){
+
+rewardText =
+"🏆 Gold Reward - Excellent!";
+
+}
+
+else if(score >= 3){
+
+rewardText =
+"🥈 Silver Reward - Good Job!";
+
+}
+
+else{
+
+rewardText =
+"🥉 Bronze Reward - Keep Learning!";
+
+}
+
+document.getElementById("reward")
+.innerHTML = rewardText;
+
+}
+
+function restartQuiz(){
+
+let radios =
+document.querySelectorAll('input[type="radio"]');
+
+radios.forEach(radio=>{
+radio.checked = false;
+});
+
+document.getElementById("score")
+.innerHTML = "";
+
+document.getElementById("reward")
+.innerHTML = "";
+
+}
+
+</script>
+
+</body>
+</html>
